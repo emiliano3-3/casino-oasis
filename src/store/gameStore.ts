@@ -1,75 +1,93 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import type { RewardSession } from '../utils/rewards'
+import { getMutePref, getSubtitlesPref } from '../utils/storage'
 
 export type GameStage = 0 | 1 | 2 | 3 | 4
 
-const SESSION_TTL = 30 * 60 * 1000 // 30 min
-
 interface GameState {
   stage: GameStage
-  keys: number
+  rewardSession: RewardSession | null
+  discoveredTreasures: number[]  // [1, 2, 3] as discovered
   mirageClicked: boolean
+  stormFailures: number
   startTime: number | null
   stageTimestamps: Partial<Record<GameStage, number>>
   isMuted: boolean
   subtitlesEnabled: boolean
+  chatPayloadReady: boolean
 
-  startGame: () => void
-  advanceToStage: (s: GameStage) => void
-  addKey: () => void
+  // Actions
+  setStage: (s: GameStage) => void
+  setRewardSession: (s: RewardSession) => void
+  discoverTreasure: (id: 1 | 2 | 3) => void
   setMirageClicked: () => void
+  incrementStormFailures: () => void
+  startGame: () => void
   setMuted: (v: boolean) => void
-  toggleSubtitles: () => void
+  setSubtitles: (v: boolean) => void
+  setChatPayloadReady: () => void
   reset: () => void
 }
 
-export const useGameStore = create<GameState>()(
-  persist(
-    (set) => ({
+export const useGameStore = create<GameState>()((set) => ({
+  stage: 0,
+  rewardSession: null,
+  discoveredTreasures: [],
+  mirageClicked: false,
+  stormFailures: 0,
+  startTime: null,
+  stageTimestamps: {},
+  isMuted: getMutePref(),
+  subtitlesEnabled: getSubtitlesPref(),
+  chatPayloadReady: false,
+
+  setStage: (s) =>
+    set((state) => ({
+      stage: s,
+      stageTimestamps: { ...state.stageTimestamps, [s]: Date.now() },
+    })),
+
+  setRewardSession: (s) => set({ rewardSession: s }),
+
+  discoverTreasure: (id) =>
+    set((state) => ({
+      discoveredTreasures: [...state.discoveredTreasures, id],
+    })),
+
+  setMirageClicked: () => set({ mirageClicked: true }),
+
+  incrementStormFailures: () =>
+    set((state) => ({ stormFailures: state.stormFailures + 1 })),
+
+  startGame: () => set({ startTime: Date.now() }),
+
+  setMuted: (v) => set({ isMuted: v }),
+
+  setSubtitles: (v) => set({ subtitlesEnabled: v }),
+
+  setChatPayloadReady: () => set({ chatPayloadReady: true }),
+
+  reset: () =>
+    set({
       stage: 0,
-      keys: 0,
+      rewardSession: null,
+      discoveredTreasures: [],
       mirageClicked: false,
+      stormFailures: 0,
       startTime: null,
       stageTimestamps: {},
-      isMuted: false,
-      subtitlesEnabled: false,
-
-      startGame: () =>
-        set({ startTime: Date.now(), stage: 1, stageTimestamps: { 0: Date.now() } }),
-
-      advanceToStage: (s) =>
-        set((state) => ({
-          stage: s,
-          stageTimestamps: { ...state.stageTimestamps, [s]: Date.now() },
-        })),
-
-      addKey: () => set((state) => ({ keys: state.keys + 1 })),
-
-      setMirageClicked: () => set({ mirageClicked: true }),
-
-      setMuted: (v) => set({ isMuted: v }),
-
-      toggleSubtitles: () =>
-        set((state) => ({ subtitlesEnabled: !state.subtitlesEnabled })),
-
-      reset: () =>
-        set({
-          stage: 0,
-          keys: 0,
-          mirageClicked: false,
-          startTime: null,
-          stageTimestamps: {},
-        }),
+      chatPayloadReady: false,
     }),
-    {
-      name: 'oasis-game',
-      merge: (persisted, current) => {
-        const p = persisted as GameState
-        if (p.startTime && Date.now() - p.startTime < SESSION_TTL) {
-          return { ...current, ...p }
-        }
-        return current
-      },
-    }
-  )
-)
+}))
+
+// Derived selectors
+export const selectElapsed = (state: GameState) =>
+  state.startTime ? Math.floor((Date.now() - state.startTime) / 1000) : 0
+
+export const selectTotalBonus = (state: GameState): number => {
+  if (!state.rewardSession) return 0
+  return state.discoveredTreasures.reduce((sum, id) => {
+    const t = state.rewardSession!.treasures.find((t) => t.treasureId === id)
+    return sum + (t?.percentage ?? 0)
+  }, 0)
+}
