@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110">
+  <!-- Rock with embedded gem crack — Stage 2 treasure -->
+  <defs>
+    <linearGradient id="rock" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" style="stop-color:#78716C"/>
+      <stop offset="50%" style="stop-color:#57534E"/>
+      <stop offset="100%" style="stop-color:#292524"/>
+    </linearGradient>
+    <linearGradient id="rockFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#A8A29E"/>
+      <stop offset="100%" style="stop-color:#57534E"/>
+    </linearGradient>
+    <linearGradient id="gemFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E0F7FA"/>
+      <stop offset="35%" style="stop-color:#00BCD4"/>
+      <stop offset="100%" style="stop-color:#006064"/>
+    </linearGradient>
+    <linearGradient id="gemSide" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4DD0E1"/>
+      <stop offset="100%" style="stop-color:#00838F"/>
+    </linearGradient>
+    <radialGradient id="gemGlow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" style="stop-color:#00E5FF" stop-opacity="0.8"/>
+      <stop offset="100%" style="stop-color:#00BCD4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crackGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" style="stop-color:#00E5FF" stop-opacity="0.6"/>
+      <stop offset="100%" style="stop-color:#00BCD4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rock shadow -->
+  <ellipse cx="60" cy="98" rx="46" ry="9" fill="#00000025"/>
+
+  <!-- Rock main body — irregular boulder shape -->
+  <path id="rockBody"
+    d="M18 88 Q12 68 20 48 Q28 28 48 20 Q62 14 78 18 Q96 22 104 38 Q114 56 108 76 Q102 92 86 96 Q70 100 50 98 Q30 96 18 88 Z"
+    fill="url(#rock)" stroke="#1C1917" stroke-width="1.2"/>
+
+  <!-- Rock face highlight -->
+  <path d="M24 72 Q20 54 28 38 Q36 24 52 18 Q68 14 80 22"
+        fill="none" stroke="#A8A29E" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- Rock crack lines radiating from gem center -->
+  <g id="crackLines" stroke="#C8B8A8" stroke-width="1.2" opacity="0.8">
+    <line x1="60" y1="55" x2="34" y2="34"/>
+    <line x1="60" y1="55" x2="88" y2="32"/>
+    <line x1="60" y1="55" x2="92" y2="66"/>
+    <line x1="60" y1="55" x2="30" y2="70"/>
+    <line x1="60" y1="55" x2="60" y2="22"/>
+    <line x1="60" y1="55" x2="74" y2="86"/>
+    <line x1="60" y1="55" x2="42" y2="82"/>
+  </g>
+
+  <!-- Gem glow aura — animate scale and opacity in chestIdle -->
+  <circle id="gemAura" cx="60" cy="55" r="30" fill="url(#gemGlow)"/>
+
+  <!-- Gem embedded in crack — octagonal facets -->
+  <polygon id="gemMain"
+    points="60,30 72,40 78,54 72,68 60,74 48,68 42,54 48,40"
+    fill="url(#gemFace)" stroke="#00ACC1" stroke-width="1.2"/>
+  <!-- Top facet -->
+  <polygon points="60,30 70,40 60,46 50,40" fill="rgba(255,255,255,0.55)"/>
+  <!-- Left facet -->
+  <polygon points="42,54 50,40 60,46 50,58" fill="url(#gemSide)" opacity="0.72"/>
+  <!-- Right facet -->
+  <polygon points="78,54 70,40 60,46 70,58" fill="url(#gemSide)" opacity="0.55"/>
+  <!-- Bottom pavilion -->
+  <polygon points="48,68 60,74 72,68 60,85" fill="url(#gemFace)" opacity="0.88" stroke="#00ACC1" stroke-width="0.8"/>
+  <!-- Specular highlight -->
+  <ellipse cx="54" cy="38" rx="5" ry="3.5" fill="white" opacity="0.75" transform="rotate(-20 54 38)"/>
+
+  <!-- Crack glow overlay -->
+  <ellipse id="crackGlowEl" cx="60" cy="55" r="18" fill="url(#crackGlow)"/>
+</svg>

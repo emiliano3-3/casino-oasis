@@ -2,14 +2,19 @@
  * DesertExperience — orchestrates the full funnel.
  *
  * Layer order (bottom → top):
- *   1. MockCanvas (will be replaced by <RiveCanvas /> when .riv is ready)
+ *   1. RiveCanvas (desert.riv) — falls back to MockCanvas when .riv is absent
  *   2. Stage overlays (Hook, Rolodex, Rarity, Storm, Oasis)
  *   3. HUD (BonusCounter, MuteToggle, SubtitlesToggle) — always on top
+ *
+ * To switch to Rive: place desert.riv in /public/rive/ and set USE_RIVE=true.
  */
 import { useState, useCallback, useEffect } from 'react'
 import { AnimatePresence } from 'framer-motion'
 
 import { MockCanvas } from './MockCanvas'
+import { RiveCanvas } from './RiveCanvas'
+
+const USE_RIVE = import.meta.env.VITE_USE_RIVE === 'true'
 import { HookOverlay } from './overlays/HookOverlay'
 import { DiscoveryRolodex } from './overlays/DiscoveryRolodex'
 import { RarityFeedback } from './overlays/RarityFeedback'
@@ -104,14 +109,25 @@ export function DesertExperience() {
   return (
     <div className="relative w-full h-full overflow-hidden" style={{ touchAction: 'none' }}>
       {/* ── Background canvas ── */}
-      <MockCanvas
-        stage={flow.stage}
-        mirageVisible={mirageVisible && flow.stage === 2}
-        onTreasure1Click={() => handleTreasureClick(1, 2)}
-        onTreasure2Click={() => handleTreasureClick(2, 3)}
-        onMirageClick={handleMirageClick}
-        onTreasure3Click={stormDone ? () => handleTreasureClick(3, 4) : () => {}}
-      />
+      {USE_RIVE ? (
+        <RiveCanvas
+          stage={flow.stage}
+          mirageVisible={mirageVisible && flow.stage === 2}
+          onTreasure1Click={() => handleTreasureClick(1, 2)}
+          onTreasure2Click={() => handleTreasureClick(2, 3)}
+          onMirageClick={handleMirageClick}
+          onTreasure3Click={stormDone ? () => handleTreasureClick(3, 4) : () => {}}
+        />
+      ) : (
+        <MockCanvas
+          stage={flow.stage}
+          mirageVisible={mirageVisible && flow.stage === 2}
+          onTreasure1Click={() => handleTreasureClick(1, 2)}
+          onTreasure2Click={() => handleTreasureClick(2, 3)}
+          onMirageClick={handleMirageClick}
+          onTreasure3Click={stormDone ? () => handleTreasureClick(3, 4) : () => {}}
+        />
+      )}
 
       {/* ── Overlays ── */}
       <AnimatePresence>

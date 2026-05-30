@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300">
+  <!--
+    Sand particle sheet — import into Rive as a group.
+    In Rive: animate each circle's X (translateX) from right→left,
+    opacity 0→0.6→0, staggered delays.
+    Storm version: increase particle count + speed.
+  -->
+  <defs>
+    <radialGradient id="p" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FDE68A" stop-opacity="0.9"/>
+      <stop offset="100%" style="stop-color:#FDE68A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Row 1 — large slow particles -->
+  <circle id="p1"  cx="760" cy="42"  r="4.5" fill="url(#p)" opacity="0.55"/>
+  <circle id="p2"  cx="590" cy="68"  r="3.8" fill="url(#p)" opacity="0.48"/>
+  <circle id="p3"  cx="420" cy="30"  r="4"   fill="url(#p)" opacity="0.52"/>
+  <circle id="p4"  cx="240" cy="58"  r="3.5" fill="url(#p)" opacity="0.45"/>
+  <circle id="p5"  cx="80"  cy="44"  r="4.2" fill="url(#p)" opacity="0.5"/>
+
+  <!-- Row 2 — medium mid particles -->
+  <circle id="p6"  cx="700" cy="110" r="3"   fill="url(#p)" opacity="0.42"/>
+  <circle id="p7"  cx="530" cy="128" r="3.5" fill="url(#p)" opacity="0.5"/>
+  <circle id="p8"  cx="370" cy="98"  r="2.8" fill="url(#p)" opacity="0.4"/>
+  <circle id="p9"  cx="200" cy="120" r="3.2" fill="url(#p)" opacity="0.46"/>
+  <circle id="p10" cx="50"  cy="106" r="3"   fill="url(#p)" opacity="0.4"/>
+
+  <!-- Row 3 — small fast foreground particles -->
+  <circle id="p11" cx="740" cy="180" r="2.2" fill="url(#p)" opacity="0.38"/>
+  <circle id="p12" cx="620" cy="165" r="2.5" fill="url(#p)" opacity="0.42"/>
+  <circle id="p13" cx="490" cy="188" r="2"   fill="url(#p)" opacity="0.36"/>
+  <circle id="p14" cx="340" cy="172" r="2.4" fill="url(#p)" opacity="0.4"/>
+  <circle id="p15" cx="180" cy="190" r="2.2" fill="url(#p)" opacity="0.37"/>
+  <circle id="p16" cx="30"  cy="174" r="2"   fill="url(#p)" opacity="0.35"/>
+
+  <!-- Storm extra particles — visible only when stormActive -->
+  <g id="stormParticles">
+    <circle id="sp1" cx="680" cy="88"  r="5"   fill="url(#p)" opacity="0.6"/>
+    <circle id="sp2" cx="500" cy="150" r="4.5" fill="url(#p)" opacity="0.55"/>
+    <circle id="sp3" cx="320" cy="72"  r="5"   fill="url(#p)" opacity="0.58"/>
+    <circle id="sp4" cx="140" cy="140" r="4"   fill="url(#p)" opacity="0.52"/>
+    <circle id="sp5" cx="780" cy="210" r="3.5" fill="url(#p)" opacity="0.48"/>
+    <circle id="sp6" cx="440" cy="220" r="4"   fill="url(#p)" opacity="0.5"/>
+    <circle id="sp7" cx="60"  cy="210" r="3.5" fill="url(#p)" opacity="0.47"/>
+    <!-- Larger tumbling grains -->
+    <ellipse id="sg1" cx="620" cy="230" rx="7" ry="4" fill="url(#p)" opacity="0.45" transform="rotate(-12 620 230)"/>
+    <ellipse id="sg2" cx="300" cy="248" rx="6" ry="3.5" fill="url(#p)" opacity="0.42" transform="rotate(8 300 248)"/>
+    <ellipse id="sg3" cx="100" cy="238" rx="6.5" ry="4" fill="url(#p)" opacity="0.44" transform="rotate(-20 100 238)"/>
+  </g>
+</svg>

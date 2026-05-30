@@ -17,6 +17,44 @@
   .font-display { font-family: 'Cormorant Garamond', serif; }
   .font-ui      { font-family: 'Inter', sans-serif; }
 }
+/* NPC emoji float animation */
+@keyframes npcEmoji {
+  0%   { opacity: 0; transform: translateY(0px) scale(0.6); }
+  15%  { opacity: 1; transform: translateY(-6px) scale(1.2); }
+  80%  { opacity: 1; transform: translateY(-18px) scale(1.0); }
+  100% { opacity: 0; transform: translateY(-30px) scale(0.8); }
+}
+
+/* Cash earned float animation */
+@keyframes cashFloat {
+  0%   { opacity: 0; transform: translateY(0px) scale(0.7); }
+  15%  { opacity: 1; transform: translateY(-8px) scale(1.1); }
+  75%  { opacity: 1; transform: translateY(-28px); }
+  100% { opacity: 0; transform: translateY(-44px); }
+}
+
+/* Sparkle animation for cleaning */
+@keyframes sparkle {
+  0%   { opacity: 1; transform: scale(0) rotate(0deg); }
+  50%  { opacity: 1; transform: scale(1.4) rotate(180deg); }
+  100% { opacity: 0; transform: scale(0.5) rotate(360deg); }
+}
+
+/* Coin burst — 6 directional animations (item 6) */
+@keyframes coinBurst0 { 0% { opacity:1; transform:translate(-50%, 0) } 100% { opacity:0; transform:translate(-50%, -46px) rotate(360deg) } }
+@keyframes coinBurst1 { 0% { opacity:1; transform:translate(-50%, 0) } 100% { opacity:0; transform:translate(calc(-50% + 40px), -23px) rotate(360deg) } }
+@keyframes coinBurst2 { 0% { opacity:1; transform:translate(-50%, 0) } 100% { opacity:0; transform:translate(calc(-50% + 40px), 23px) rotate(-360deg) } }
+@keyframes coinBurst3 { 0% { opacity:1; transform:translate(-50%, 0) } 100% { opacity:0; transform:translate(-50%, 46px) rotate(360deg) } }
+@keyframes coinBurst4 { 0% { opacity:1; transform:translate(-50%, 0) } 100% { opacity:0; transform:translate(calc(-50% - 40px), 23px) rotate(-360deg) } }
+@keyframes coinBurst5 { 0% { opacity:1; transform:translate(-50%, 0) } 100% { opacity:0; transform:translate(calc(-50% - 40px), -23px) rotate(360deg) } }
+
+/* Bar item buy feedback */
+@keyframes buyPop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

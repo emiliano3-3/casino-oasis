@@ -1,9 +1,5 @@
-import { DesertExperience } from './game/DesertExperience'
+import { CasinoExperience } from './casino/CasinoExperience'
 
 export default function App() {
-  return (
-    <div className="fixed inset-0 w-full h-full overflow-hidden bg-[#1a0800]">
-      <DesertExperience />
-    </div>
-  )
+  return <CasinoExperience />
 }

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810">
+  <defs>
+    <!-- Stage skies — animate Fill Color in Rive per stage -->
+    <linearGradient id="skyDay" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FBBF24"/>
+      <stop offset="45%" style="stop-color:#F59E0B"/>
+      <stop offset="75%" style="stop-color:#D97706"/>
+      <stop offset="100%" style="stop-color:#92400E"/>
+    </linearGradient>
+    <linearGradient id="skyStorm" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#451A03"/>
+      <stop offset="50%" style="stop-color:#78350F"/>
+      <stop offset="100%" style="stop-color:#92400E"/>
+    </linearGradient>
+    <linearGradient id="skyOasis" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FDE68A"/>
+      <stop offset="35%" style="stop-color:#FBBF24"/>
+      <stop offset="65%" style="stop-color:#F59E0B"/>
+      <stop offset="100%" style="stop-color:#D97706"/>
+    </linearGradient>
+    <linearGradient id="duneBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#C4A27A"/>
+      <stop offset="100%" style="stop-color:#A07840"/>
+    </linearGradient>
+    <linearGradient id="duneMid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4B896"/>
+      <stop offset="100%" style="stop-color:#B08040"/>
+    </linearGradient>
+    <linearGradient id="duneFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E6D3A3"/>
+      <stop offset="100%" style="stop-color:#C8A050"/>
+    </linearGradient>
+    <linearGradient id="pyramid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#C4A27A"/>
+      <stop offset="50%" style="stop-color:#E6D3A3"/>
+      <stop offset="100%" style="stop-color:#A07840"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FEF3C7"/>
+      <stop offset="40%" style="stop-color:#FBBF24"/>
+      <stop offset="100%" style="stop-color:rgba(251,191,36,0)"/>
+    </radialGradient>
+    <radialGradient id="heatShimmer" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:rgba(251,191,36,0.12)"/>
+      <stop offset="100%" style="stop-color:rgba(251,191,36,0)"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky fill — key frame this rect's fill color across stages in Rive -->
+  <rect id="sky" width="1440" height="810" fill="url(#skyDay)"/>
+
+  <!-- Sun — animate opacity 0→1 on stage 1, glow pulse -->
+  <circle id="sun" cx="1152" cy="90" r="52" fill="url(#sun)"/>
+  <circle id="sunGlow" cx="1152" cy="90" r="90" fill="url(#sun)" opacity="0.35"/>
+
+  <!-- Distant pyramids — visible stages 1 2 4 -->
+  <g id="pyramids" opacity="0.28">
+    <polygon id="pyramid1" points="520,390 590,270 660,390" fill="url(#pyramid)"/>
+    <polygon id="pyramid2" points="640,390 725,240 810,390" fill="url(#pyramid)"/>
+    <polygon id="pyramid3" points="780,390 850,290 920,390" fill="url(#pyramid)"/>
+  </g>
+
+  <!-- Dune crest highlight — soft shimmer line -->
+  <path id="duneHighlight" d="M0 415 Q240 350 480 375 Q720 400 960 345 Q1200 290 1440 360"
+        fill="none" stroke="#FFECB3" stroke-width="3" opacity="0.22"/>
+
+  <!-- Back dune — animate Fill Color to #5C2B0A in storm -->
+  <path id="duneBack"
+    d="M0 480 Q180 360 360 400 Q540 440 720 375 Q900 310 1080 380 Q1260 450 1440 400 L1440 810 L0 810 Z"
+    fill="url(#duneBack)" opacity="0.6"/>
+
+  <!-- Mid dune — animate Fill Color to #78350F in storm -->
+  <path id="duneMid"
+    d="M0 540 Q270 440 504 480 Q684 510 864 455 Q1044 400 1224 450 Q1350 475 1440 455 L1440 810 L0 810 Z"
+    fill="url(#duneMid)"/>
+
+  <!-- Front dune — animate Fill Color to #92400E in storm -->
+  <path id="duneFront"
+    d="M0 620 Q144 570 324 590 Q504 610 684 570 Q864 530 1044 570 Q1224 610 1440 590 L1440 810 L0 810 Z"
+    fill="url(#duneFront)"/>
+
+  <!-- Heat shimmer band — animate scale and opacity in loop -->
+  <ellipse id="heatBand1" cx="720" cy="530" rx="680" ry="18" fill="url(#heatShimmer)"/>
+  <ellipse id="heatBand2" cx="720" cy="560" rx="560" ry="12" fill="url(#heatShimmer)" opacity="0.6"/>
+</svg>
