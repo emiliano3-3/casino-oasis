@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140">
+  <!-- Mirage shimmer — Stage 2. Animate opacity 0.5↔1 and scaleX for ripple. -->
+  <defs>
+    <radialGradient id="miragePool" cx="50%" cy="60%" r="55%">
+      <stop offset="0%" style="stop-color:#BAE6FD" stop-opacity="0.7"/>
+      <stop offset="60%" style="stop-color:#38BDF8" stop-opacity="0.45"/>
+      <stop offset="100%" style="stop-color:#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mirageGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" style="stop-color:#E0F2FE" stop-opacity="0.6"/>
+      <stop offset="100%" style="stop-color:#7DD3FC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shimmerLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:rgba(255,255,255,0)"/>
+      <stop offset="30%" style="stop-color:rgba(186,230,253,0.8)"/>
+      <stop offset="50%" style="stop-color:rgba(255,255,255,0.9)"/>
+      <stop offset="70%" style="stop-color:rgba(186,230,253,0.8)"/>
+      <stop offset="100%" style="stop-color:rgba(255,255,255,0)"/>
+    </linearGradient>
+    <filter id="blur2">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <filter id="blur4">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Outer glow haze — animate scale ping-pong -->
+  <ellipse id="hazeOuter" cx="120" cy="88" rx="110" ry="44" fill="url(#miragePool)" filter="url(#blur4)"/>
+
+  <!-- Pool body -->
+  <ellipse id="mirageBody" cx="120" cy="90" rx="86" ry="32" fill="url(#miragePool)"/>
+
+  <!-- Inner shimmer sheen -->
+  <ellipse cx="100" cy="80" rx="48" ry="18" fill="url(#mirageGlow)" filter="url(#blur2)"/>
+
+  <!-- Horizontal shimmer lines — animate translateX for flowing effect -->
+  <g id="shimmerLines" filter="url(#blur2)">
+    <rect x="20" y="76" width="200" height="3" rx="1.5" fill="url(#shimmerLine)" opacity="0.7"/>
+    <rect x="28" y="84" width="184" height="2.5" rx="1.2" fill="url(#shimmerLine)" opacity="0.55"/>
+    <rect x="36" y="92" width="168" height="2" rx="1" fill="url(#shimmerLine)" opacity="0.45"/>
+    <rect x="44" y="100" width="152" height="2" rx="1" fill="url(#shimmerLine)" opacity="0.35"/>
+    <rect x="52" y="106" width="136" height="1.5" rx="0.8" fill="url(#shimmerLine)" opacity="0.25"/>
+  </g>
+
+  <!-- Mirage "water" surface reflection sparkles -->
+  <g id="sparkles" fill="white">
+    <circle cx="88" cy="84" r="2.2" opacity="0.8"/>
+    <circle cx="136" cy="78" r="1.8" opacity="0.7"/>
+    <circle cx="112" cy="94" r="1.5" opacity="0.6"/>
+    <circle cx="154" cy="88" r="2" opacity="0.65"/>
+    <circle cx="72" cy="90" r="1.6" opacity="0.55"/>
+    <circle cx="168" cy="80" r="1.4" opacity="0.5"/>
+  </g>
+
+  <!-- Distant silhouette (phantom palm/oasis suggestion) — blurred -->
+  <g id="silhouette" filter="url(#blur4)" opacity="0.3">
+    <rect x="106" y="48" width="8" height="38" fill="#38BDF8"/>
+    <ellipse cx="110" cy="46" rx="22" ry="14" fill="#38BDF8"/>
+    <rect x="88" y="52" width="6" height="32" fill="#38BDF8"/>
+    <ellipse cx="91" cy="50" rx="16" ry="10" fill="#38BDF8"/>
+    <rect x="126" y="54" width="6" height="28" fill="#38BDF8"/>
+    <ellipse cx="129" cy="52" rx="14" ry="9" fill="#38BDF8"/>
+  </g>
+
+  <!-- "¿Un oasis?" label placeholder — in Rive use a Text object, animate opacity -->
+  <!-- Label left intentionally empty here; add Text in Rive editor -->
+</svg>

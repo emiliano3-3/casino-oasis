@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 120">
+  <defs>
+    <linearGradient id="body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B4513"/>
+      <stop offset="100%" style="stop-color:#3E1A00"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#A0522D"/>
+      <stop offset="100%" style="stop-color:#5C2800"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#B8860B"/>
+      <stop offset="40%" style="stop-color:#FFD700"/>
+      <stop offset="70%" style="stop-color:#FFC200"/>
+      <stop offset="100%" style="stop-color:#B8860B"/>
+    </linearGradient>
+    <radialGradient id="lockGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFD700" stop-opacity="0.85"/>
+      <stop offset="100%" style="stop-color:#B8860B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="outerGlow" cx="50%" cy="70%" r="55%">
+      <stop offset="0%" style="stop-color:#FFD700" stop-opacity="0.5"/>
+      <stop offset="100%" style="stop-color:#FFD700" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer glow — animate scale in chestIdle loop -->
+  <ellipse id="glowRing" cx="70" cy="88" rx="52" ry="16" fill="url(#outerGlow)"/>
+
+  <!-- Chest body -->
+  <rect id="chestBody" x="14" y="62" width="112" height="48" rx="5" fill="url(#body)" stroke="#1E0A00" stroke-width="1.5"/>
+
+  <!-- Body wood grain panels -->
+  <rect x="14" y="62" width="22" height="48" rx="2" fill="rgba(0,0,0,0.08)"/>
+  <rect x="104" y="62" width="22" height="48" rx="2" fill="rgba(0,0,0,0.08)"/>
+
+  <!-- Gold horizontal bands on body -->
+  <rect id="band1" x="14" y="74" width="112" height="7" fill="url(#gold)" opacity="0.92"/>
+  <rect id="band2" x="14" y="92" width="112" height="5" fill="url(#gold)" opacity="0.72"/>
+
+  <!-- Chest lid — pivot at y=62 for open animation -->
+  <g id="chestLid" transform-origin="70 62">
+    <path d="M14 62 Q14 38 70 36 Q126 38 126 62 Z" fill="url(#lid)" stroke="#1E0A00" stroke-width="1.5"/>
+    <!-- Lid gold band -->
+    <path d="M14 62 Q14 52 70 50 Q126 52 126 62"
+          fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.88"/>
+    <!-- Lid hinge left -->
+    <rect x="14" y="59" width="10" height="7" rx="2.5" fill="#FFD700" stroke="#8B6914" stroke-width="0.8"/>
+    <!-- Lid hinge right -->
+    <rect x="116" y="59" width="10" height="7" rx="2.5" fill="#FFD700" stroke="#8B6914" stroke-width="0.8"/>
+  </g>
+
+  <!-- Lock glow halo -->
+  <circle cx="70" cy="72" r="16" fill="url(#lockGlow)"/>
+
+  <!-- Lock plate -->
+  <rect id="lockPlate" x="58" y="60" width="24" height="20" rx="4" fill="url(#gold)" stroke="#6B5200" stroke-width="1.2" filter="url(#glow)"/>
+  <!-- Lock keyhole circle -->
+  <circle cx="70" cy="67" r="5" fill="#2D1000"/>
+  <!-- Lock keyhole slot -->
+  <rect x="67.5" y="67" width="5" height="8" rx="1.5" fill="#2D1000"/>
+
+  <!-- Corner studs -->
+  <circle cx="22" cy="76" r="4.5" fill="url(#gold)" stroke="#7A5800" stroke-width="0.9"/>
+  <circle cx="118" cy="76" r="4.5" fill="url(#gold)" stroke="#7A5800" stroke-width="0.9"/>
+  <circle cx="22" cy="97" r="4.5" fill="url(#gold)" stroke="#7A5800" stroke-width="0.9"/>
+  <circle cx="118" cy="97" r="4.5" fill="url(#gold)" stroke="#7A5800" stroke-width="0.9"/>
+
+  <!-- Light burst — hidden at rest, animate opacity 0→1 in chestOpen -->
+  <g id="lightBurst" opacity="0">
+    <line x1="70" y1="50" x2="70" y2="10" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+    <line x1="70" y1="50" x2="40" y2="20" stroke="#FFD700" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <line x1="70" y1="50" x2="100" y2="20" stroke="#FFD700" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <line x1="70" y1="50" x2="20" y2="40" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+    <line x1="70" y1="50" x2="120" y2="40" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+  </g>
+</svg>

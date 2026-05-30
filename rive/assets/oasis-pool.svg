@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">
+  <!-- Oasis pool — Stage 4. Animate ripple rings in oasisIdle. -->
+  <defs>
+    <radialGradient id="water" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" style="stop-color:#7DD3FC"/>
+      <stop offset="45%" style="stop-color:#0EA5E9"/>
+      <stop offset="100%" style="stop-color:#0369A1"/>
+    </radialGradient>
+    <radialGradient id="waterSheen" cx="36%" cy="28%" r="50%">
+      <stop offset="0%" style="stop-color:#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="100%" style="stop-color:#7DD3FC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sand" cx="50%" cy="55%" r="60%">
+      <stop offset="0%" style="stop-color:#FDE68A"/>
+      <stop offset="60%" style="stop-color:#F59E0B"/>
+      <stop offset="100%" style="stop-color:#D97706"/>
+    </radialGradient>
+    <radialGradient id="poolGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" style="stop-color:#38BDF8" stop-opacity="0.5"/>
+      <stop offset="100%" style="stop-color:#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur3">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- Pool ambient glow — animate scale ping-pong -->
+  <ellipse id="poolGlowEl" cx="200" cy="115" rx="168" ry="62" fill="url(#poolGlow)" filter="url(#blur3)"/>
+
+  <!-- Sandy shore -->
+  <ellipse id="sandShore" cx="200" cy="132" rx="190" ry="62" fill="url(#sand)"/>
+
+  <!-- Water pool -->
+  <ellipse id="waterPool" cx="200" cy="118" rx="150" ry="56" fill="url(#water)"/>
+
+  <!-- Water sheen -->
+  <ellipse cx="168" cy="100" rx="82" ry="28" fill="url(#waterSheen)"/>
+
+  <!-- Ripple rings — animate scale 0.6→1.2 + opacity 0.8→0, staggered in loop -->
+  <ellipse id="ripple1" cx="200" cy="118" rx="112" ry="40" fill="none"
+           stroke="#BAE6FD" stroke-width="2.5" opacity="0.6"/>
+  <ellipse id="ripple2" cx="200" cy="118" rx="78" ry="28" fill="none"
+           stroke="#7DD3FC" stroke-width="2" opacity="0.45"/>
+  <ellipse id="ripple3" cx="200" cy="118" rx="46" ry="17" fill="none"
+           stroke="#BAE6FD" stroke-width="1.5" opacity="0.35"/>
+  <ellipse id="ripple4" cx="200" cy="118" rx="22" ry="8" fill="none"
+           stroke="#E0F2FE" stroke-width="1.2" opacity="0.3"/>
+
+  <!-- Lily pads -->
+  <ellipse cx="150" cy="112" rx="14" ry="8" fill="#16A34A" opacity="0.7" transform="rotate(-15 150 112)"/>
+  <ellipse cx="250" cy="122" rx="12" ry="7" fill="#15803D" opacity="0.65" transform="rotate(12 250 122)"/>
+  <ellipse cx="190" cy="130" rx="10" ry="6" fill="#166534" opacity="0.6" transform="rotate(-8 190 130)"/>
+
+  <!-- Reflection sparkles -->
+  <circle cx="176" cy="104" r="2.8" fill="white" opacity="0.85"/>
+  <circle cx="224" cy="110" r="2.2" fill="white" opacity="0.72"/>
+  <circle cx="204" cy="122" r="1.8" fill="white" opacity="0.62"/>
+  <circle cx="160" cy="120" r="2" fill="white" opacity="0.58"/>
+  <circle cx="240" cy="100" r="1.6" fill="white" opacity="0.6"/>
+
+  <!-- Shore pebbles -->
+  <g fill="#C4A27A" opacity="0.55">
+    <ellipse cx="52" cy="148" rx="6" ry="4" transform="rotate(-20 52 148)"/>
+    <ellipse cx="84" cy="158" rx="5" ry="3.5" transform="rotate(10 84 158)"/>
+    <ellipse cx="310" cy="155" rx="5.5" ry="3.5" transform="rotate(-12 310 155)"/>
+    <ellipse cx="342" cy="146" rx="6" ry="4" transform="rotate(8 342 146)"/>
+    <ellipse cx="200" cy="168" rx="7" ry="4" transform="rotate(-5 200 168)"/>
+  </g>
+</svg>

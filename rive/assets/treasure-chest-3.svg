@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130">
+  <!-- Ancient buried chest — Stage 3 (post-storm). Half-submerged in sand. -->
+  <defs>
+    <linearGradient id="clay" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B4513"/>
+      <stop offset="100%" style="stop-color:#3E1600"/>
+    </linearGradient>
+    <linearGradient id="clayLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#A05A2C"/>
+      <stop offset="100%" style="stop-color:#6B2E10"/>
+    </linearGradient>
+    <linearGradient id="sandBury" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4B896"/>
+      <stop offset="100%" style="stop-color:#B08040"/>
+    </linearGradient>
+    <linearGradient id="bronze" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#7C5A2A"/>
+      <stop offset="50%" style="stop-color:#CD7F32"/>
+      <stop offset="100%" style="stop-color:#7C5A2A"/>
+    </linearGradient>
+    <radialGradient id="runeGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" style="stop-color:#F59E0B" stop-opacity="0.7"/>
+      <stop offset="100%" style="stop-color:#D97706" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="outerGlow" cx="50%" cy="60%" r="55%">
+      <stop offset="0%" style="stop-color:#F59E0B" stop-opacity="0.45"/>
+      <stop offset="100%" style="stop-color:#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer amber glow — animate in chestIdle -->
+  <ellipse id="glowAura" cx="80" cy="84" rx="62" ry="22" fill="url(#outerGlow)"/>
+
+  <!-- Buried sand mound — covers bottom 40% of chest -->
+  <ellipse id="sandMound" cx="80" cy="108" rx="68" ry="24" fill="url(#sandBury)"/>
+
+  <!-- Chest body (ancient clay urn / chest hybrid) -->
+  <rect id="chestBody" x="18" y="52" width="124" height="58" rx="8"
+        fill="url(#clay)" stroke="#1E0800" stroke-width="1.8"/>
+
+  <!-- Ancient panel details -->
+  <rect x="18" y="52" width="26" height="58" rx="4" fill="rgba(0,0,0,0.1)"/>
+  <rect x="116" y="52" width="26" height="58" rx="4" fill="rgba(0,0,0,0.1)"/>
+
+  <!-- Bronze horizontal bands -->
+  <rect x="18" y="64" width="124" height="8" fill="url(#bronze)" opacity="0.88"/>
+  <rect x="18" y="85" width="124" height="6" fill="url(#bronze)" opacity="0.68"/>
+
+  <!-- Ancient lid — pivot at y=52 for open animation -->
+  <g id="chestLid" transform-origin="80 52">
+    <path d="M18 52 Q18 30 80 28 Q142 30 142 52 Z"
+          fill="url(#clayLight)" stroke="#1E0800" stroke-width="1.8"/>
+    <!-- Lid bronze band -->
+    <path d="M18 52 Q18 42 80 40 Q142 42 142 52"
+          fill="none" stroke="url(#bronze)" stroke-width="4.5" opacity="0.84"/>
+  </g>
+
+  <!-- Rune glow on front panel -->
+  <circle cx="80" cy="72" r="20" fill="url(#runeGlow)"/>
+
+  <!-- Ancient rune symbol — Ankh shape -->
+  <g id="runeSymbol" stroke="#CD7F32" stroke-width="2" fill="none" stroke-linecap="round">
+    <!-- Ankh cross -->
+    <line x1="80" y1="60" x2="80" y2="86"/>
+    <line x1="68" y1="74" x2="92" y2="74"/>
+    <!-- Ankh loop -->
+    <ellipse cx="80" cy="65" rx="8" ry="6"/>
+  </g>
+
+  <!-- Corner ancient rivets -->
+  <rect x="20" y="64" width="8" height="8" rx="1.5" fill="url(#bronze)" stroke="#5A4000" stroke-width="0.8"/>
+  <rect x="132" y="64" width="8" height="8" rx="1.5" fill="url(#bronze)" stroke="#5A4000" stroke-width="0.8"/>
+  <rect x="20" y="84" width="8" height="8" rx="1.5" fill="url(#bronze)" stroke="#5A4000" stroke-width="0.8"/>
+  <rect x="132" y="84" width="8" height="8" rx="1.5" fill="url(#bronze)" stroke="#5A4000" stroke-width="0.8"/>
+
+  <!-- Sand grains scatter around base -->
+  <g id="sandGrains" fill="#D4B896" opacity="0.6">
+    <circle cx="32" cy="112" r="2.5"/>
+    <circle cx="48" cy="116" r="2"/>
+    <circle cx="66" cy="118" r="2.8"/>
+    <circle cx="96" cy="118" r="2.2"/>
+    <circle cx="114" cy="115" r="2.5"/>
+    <circle cx="130" cy="111" r="2"/>
+  </g>
+</svg>
